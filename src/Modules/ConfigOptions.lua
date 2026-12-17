@@ -415,6 +415,10 @@ local configSettings = {
 	{ var = "freshMeatBuffs", type = "check", label = "Is Fresh Meat active?", ifSkill = "Fresh Meat", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:FreshMeatActive", "FLAG", true, "Config")
 	end },
+	{ label = "Frost Bomb:", ifSkill = "Frost Bomb" },
+	{ var = "frostBombMaxExposure", type = "check", label = "Frost Bomb at maximum Exposure?", ifSkill = "Frost Bomb", tooltip = "Frost Bomb's Exposure grows each pulse up to its maximum (50% at base).", apply = function(val, modList, enemyModList)
+		enemyModList:NewMod("Condition:FrostBombMaxExposure", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
+	end },
 	{ label = "Frost Shield:", ifSkill = "Frost Shield" },
 	{ var = "frostShieldStages", type = "count", label = "Stages:", ifSkill = "Frost Shield", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:FrostShieldStage", "BASE", val, "Config")

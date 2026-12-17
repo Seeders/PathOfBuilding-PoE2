@@ -1935,6 +1935,12 @@ return function(mod, flag, skill)
 	mod("ColdExposure", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Debuff" }),
 	mod("LightningExposure", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Debuff" }),
 },
+-- Frost Bomb: Exposure grows each pulse up to this maximum; the strongest Exposure applies
+["active_skill_all_elemental_exposure_compounding_magnitude_cap"] = {
+	mod("FireExposure", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Debuff" }, { type = "Condition", var = "FrostBombMaxExposure" }),
+	mod("ColdExposure", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Debuff" }, { type = "Condition", var = "FrostBombMaxExposure" }),
+	mod("LightningExposure", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Debuff" }, { type = "Condition", var = "FrostBombMaxExposure" }),
+},
 ["skill_base_oil_exposure_-_to_total_elemental_resistance"] = {
 	mod("FireExposure", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Debuff" }),
 	mod("ColdExposure", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Debuff" }),
