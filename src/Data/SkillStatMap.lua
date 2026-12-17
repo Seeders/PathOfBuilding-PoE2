@@ -3236,6 +3236,24 @@ return function(mod, flag, skill)
 ["cannot_consume_infusions"] = {
 	flag("Condition:CannotConsumeInfusion"),
 },
+-- Blade Vortex enhanced blades; the blade type comes from the target the Impale was extracted from (config)
+["blade_vortex_electified_blades_gain_damage_%_as_lightning"] = {
+	mod("DamageGainAsLightning", "BASE", nil, 0, 0, { type = "Condition", var = "BladeVortexElectrifiedBlades" }),
+},
+["blade_vortex_spectral_blades_gain_damage_%_as_chaos"] = {
+	mod("DamageGainAsChaos", "BASE", nil, 0, 0, { type = "Condition", var = "BladeVortexSpectralBlades" }),
+},
+["blade_vortex_poisoned_blades_have_poison_effect_+%_final"] = {
+	mod("AilmentMagnitude", "MORE", nil, 0, KeywordFlag.Poison, { type = "Condition", var = "BladeVortexPoisonedBlades" }),
+	-- "Poison on Hit"
+	{
+		mod("PoisonChance", "BASE", nil, 0, 0, { type = "Condition", var = "BladeVortexPoisonedBlades" }),
+		value = 100,
+	},
+},
+["blade_vortex_damage_+%_final_per_additional_impale_extracted"] = {
+	mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "BladeVortexAdditionalImpalesExtracted" }),
+},
 ["set_base_heavy_stun_duration_ms"] = {
 	mod("StunDuration", "OVERRIDE", nil),
 	div = 1000,

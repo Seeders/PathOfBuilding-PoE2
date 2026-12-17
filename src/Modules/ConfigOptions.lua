@@ -271,6 +271,15 @@ local configSettings = {
 	{ var = "Unbound", type = "check", label = "Are you Unbound?", ifSkill = "Unbound Avatar", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:Unbound", "FLAG", true, "Config")
 	end },
+	{ label = "Blade Vortex:", ifSkill = "Blade Vortex" },
+	{ var = "bladeVortexBladeType", type = "list", label = "Enhanced blade type:", ifSkill = "Blade Vortex", tooltip = "Enhanced Blades take their type from the target the Impale was Extracted from.", list = { { val = "NONE", label = "None" }, { val = "Electrified", label = "Electrified" }, { val = "Spectral", label = "Spectral" }, { val = "Poisoned", label = "Poisoned" } }, apply = function(val, modList, enemyModList)
+		if val ~= "NONE" then
+			modList:NewMod("Condition:BladeVortex" .. val .. "Blades", "FLAG", true, "Config")
+		end
+	end },
+	{ var = "bladeVortexAdditionalImpales", type = "count", label = "Additional Impales Extracted per blade:", ifSkill = "Blade Vortex", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:BladeVortexAdditionalImpalesExtracted", "BASE", val, "Config")
+	end },
 	{ label = "Bladestorm:", ifSkill = "Bladestorm", includeTransfigured = true },
 	{ var = "bladestormInBloodstorm", type = "check", label = "Are you in a Bloodstorm?", ifSkill = "Bladestorm", includeTransfigured = true, apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:BladestormInBloodstorm", "FLAG", true, "Config", { type = "SkillName", skillName = "Bladestorm", includeTransfigured = true })
