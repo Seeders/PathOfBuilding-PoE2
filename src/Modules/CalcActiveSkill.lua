@@ -771,6 +771,17 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 				local totemEffect = skillEffect.gemData.grantedEffect
 				local stats = calcLib.buildSkillInstanceStats(skillEffect, totemEffect, totemEffect.statSets[1], env.useAltGemQualityStats)
 				skillModList:NewMod("ActiveTotemLimit", "BASE", stats.base_number_of_totems_allowed, "Skill:" .. totemEffect.id)
+				-- Spell Totem consumes 3 Power and/or Endurance Charges: Power Charges add damage, Endurance Charges add totem life and duration
+				local totemSource = "Skill:" .. totemEffect.id
+				if stats["spell_totem_damage_+%_final_per_power_charge_consumed"] then
+					skillModList:NewMod("Damage", "MORE", stats["spell_totem_damage_+%_final_per_power_charge_consumed"], totemSource, { type = "Multiplier", var = "SpellTotemPowerChargeConsumed", limit = 3 })
+				end
+				if stats["spell_totem_maximum_life_+%_final_per_endurance_charge_consumed"] then
+					skillModList:NewMod("TotemLife", "MORE", stats["spell_totem_maximum_life_+%_final_per_endurance_charge_consumed"], totemSource, { type = "Multiplier", var = "SpellTotemEnduranceChargeConsumed", limit = 3 })
+				end
+				if stats["spell_totem_totem_duration_+%_final_per_endurance_charge_consumed"] then
+					skillModList:NewMod("TotemDuration", "MORE", stats["spell_totem_totem_duration_+%_final_per_endurance_charge_consumed"], totemSource, { type = "Multiplier", var = "SpellTotemEnduranceChargeConsumed", limit = 3 })
+				end
 			end
 			local level = skillEffect.grantedEffect.levels[skillEffect.level]
 			if level.manaMultiplier then

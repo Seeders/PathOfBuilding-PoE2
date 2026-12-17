@@ -605,6 +605,13 @@ local configSettings = {
 	{ var = "configSpectralWolfCount", type = "count", label = "# of Active Spectral Wolves:", ifSkill = "Summon Spectral Wolf", tooltip = "Sets the number of active Spectral Wolves.\nThe maximum number of Spectral Wolves is 10.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:SpectralWolfCount", "BASE", m_min(val, 10), "Config")
 	end },
+	{ label = "Spell Totem:", ifSkill = "Spell Totem" },
+	{ var = "spellTotemChargesConsumed", type = "list", label = "Charges consumed:", ifSkill = "Spell Totem", tooltip = "Spell Totem consumes any combination of 3 Power and/or Endurance Charges.\nEach Power Charge makes socketed Spells deal more damage,\neach Endurance Charge gives the Totem more Life and Duration.", list = {{val="NONE",label="Not set"},{val=0,label="3 Endurance"},{val=1,label="1 Power, 2 Endurance"},{val=2,label="2 Power, 1 Endurance"},{val=3,label="3 Power"}}, apply = function(val, modList, enemyModList)
+		if type(val) == "number" then
+			modList:NewMod("Multiplier:SpellTotemPowerChargeConsumed", "BASE", val, "Config")
+			modList:NewMod("Multiplier:SpellTotemEnduranceChargeConsumed", "BASE", 3 - val, "Config")
+		end
+	end },
 	{ label = "Spiraling Conspiracy:", ifSkill = "Spiraling Conspiracy" },
 	{ var = "configMistRavenCount", type = "count", label = "# of Active Mist Ravens:", ifSkill = "Spiraling Conspiracy", tooltip = "Sets the number of active Spiraling Conspiracy.\nThe maximum number of Spiraling Conspiracy is 30.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:MistRavenCount", "BASE", m_min(val, 30), "Config")
